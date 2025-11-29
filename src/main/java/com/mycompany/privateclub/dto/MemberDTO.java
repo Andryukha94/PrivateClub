@@ -1,57 +1,33 @@
 package com.mycompany.privateclub.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.UUID;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class MemberDTO {
 
     private Long id;
+
+    @NotBlank
+    @Size(min = 2, max = 50)
     private String lastName;
+
+    @NotBlank
+    @Size(min = 2, max = 50)
     private String firstName;
+
+    @NotBlank
+    @Size(min = 2, max = 50)
     private String middleName;
+
     private UUID qrCode;
-
-    public MemberDTO() {}
-
-    public MemberDTO(Long id, String lastName, String firstName, String middleName, UUID qrCode) {
-        this.id = id;
-        this.lastName = lastName;
-        this.firstName = firstName;
-        this.middleName = middleName;
-        this.qrCode = qrCode;
-    }
-
-    public Long getId() {
-        return id;
-    }
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getMiddleName() {
-        return middleName;
-    }
-    public void setMiddleName(String middleName) {
-        this.middleName = middleName;
-    }
-
-    public UUID getQrCode() {
-        return qrCode;
-    }
-    public void setQrCode(UUID qrCode) {
-        this.qrCode = qrCode;
-    }
 }

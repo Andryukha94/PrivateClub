@@ -7,5 +7,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface MemberRepository extends JpaRepository<Member, Long> {
-    Optional<Member> findByQrCode_Code(UUID code);
+    Optional<Member> findByQrCodeCode(UUID code);
 }

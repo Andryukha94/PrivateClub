@@ -1,38 +1,25 @@
 package com.mycompany.privateclub.service;
 
+import com.mycompany.privateclub.exception.MemberNotFoundException;
 import com.mycompany.privateclub.model.Member;
 import com.mycompany.privateclub.repository.MemberRepository;
-import org.springframework.http.HttpStatus;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class QrCodeService {
 
     private final MemberRepository memberRepository;
 
-    public QrCodeService(MemberRepository memberRepository) {
-        this.memberRepository = memberRepository;
-    }
-
     @Transactional
-    public Member checkAndRotate(UUID qrCodeValue) {
-        Member member = memberRepository.findByQrCode_Code(qrCodeValue)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-
-        member.getQrCode().setCode(UUID.randomUUID());
-        memberRepository.save(member);
-
-        return member;
-    }
-
-    @Transactional
-    public Member regenerateForMember(Long memberId) {
-        Member member = memberRepository.findById(memberId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    public Member checkAndRotate(String code) {
+        UUID uuid = UUID.fromString(code);
+        Member member = memberRepository.findByQrCodeCode(uuid)
+                .orElseThrow(() -> new MemberNotFoundException());
 
         member.getQrCode().setCode(UUID.randomUUID());
         return memberRepository.save(member);
